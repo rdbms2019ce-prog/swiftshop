@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User information stored in Firestore",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique ID of the user" },
+        "username": { "type": "string", "description": "The display name of the user" },
+        "email": { "type": "string", "description": "The email address of the user" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user account was created" }
+      },
+      "required": ["uid", "username", "email", "createdAt"]
+    },
+    "Order": {
+      "title": "Order Details",
+      "description": "Information about a customer order",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "description": "Unique ID for the order" },
+        "userId": { "type": "string", "description": "ID of the user who placed the order" },
+        "items": { "type": "array", "description": "List of products in the order" },
+        "total": { "type": "number", "description": "Total price of the order" },
+        "deliveryDetails": { "type": "object", "description": "Shipping information" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "UPI"], "description": "Method of payment" },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered"], "description": "Current status of the order" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the order was placed" }
+      },
+      "required": ["orderId", "userId", "items", "total", "deliveryDetails", "paymentMethod", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer orders"
+    }
+  }
+}
